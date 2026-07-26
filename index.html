@@ -1,0 +1,1518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ETIAS Assistance & Information</title>
+<style>
+  :root{
+    --navy-950:#0a1a35;
+    --navy-900:#0f2a5c;
+    --navy-800:#153a7a;
+    --blue-600:#1a56db;
+    --blue-500:#2f6fee;
+    --blue-50:#eef4ff;
+    --amber-500:#f59e0b;
+    --amber-50:#fff7e6;
+    --green-600:#16a34a;
+    --green-50:#eafaf0;
+    --red-500:#dc2626;
+    --red-50:#fdeced;
+    --ink-900:#0f172a;
+    --ink-700:#334155;
+    --ink-500:#64748b;
+    --ink-300:#cbd5e1;
+    --ink-100:#eef1f5;
+    --paper:#f6f8fb;
+    --white:#ffffff;
+    --radius:14px;
+    --shadow-sm:0 1px 2px rgba(15,23,42,.06), 0 1px 3px rgba(15,23,42,.08);
+    --shadow-md:0 8px 24px rgba(15,23,42,.10);
+    --shadow-lg:0 20px 50px rgba(15,23,42,.18);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--paper);
+    color:var(--ink-900);
+    line-height:1.5;
+  }
+  a{color:inherit;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px;}
+  button{font-family:inherit;cursor:pointer;}
+
+  /* ---------- Top App Nav ---------- */
+  .appnav{
+    background:var(--white);
+    border-bottom:1px solid var(--ink-100);
+    position:sticky;top:0;z-index:40;
+  }
+  .appnav-inner{
+    max-width:1180px;margin:0 auto;padding:0 20px;
+    display:flex;align-items:center;justify-content:space-between;height:60px;
+  }
+  .appnav-brand{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.2px;color:var(--navy-900);}
+  .appnav-brand .dot{width:9px;height:9px;border-radius:50%;background:var(--amber-500);}
+  .appnav-tabs{display:flex;gap:4px;background:var(--ink-100);padding:4px;border-radius:999px;}
+  .appnav-tab{
+    border:none;background:transparent;padding:8px 18px;border-radius:999px;
+    font-size:14px;font-weight:600;color:var(--ink-500);transition:.15s;
+  }
+  .appnav-tab.active{background:var(--white);color:var(--navy-900);box-shadow:var(--shadow-sm);}
+  .appnav-cta{
+    background:var(--navy-900);color:#fff;border:none;padding:9px 16px;border-radius:9px;
+    font-size:13.5px;font-weight:700;
+  }
+
+  .view{display:none;}
+  .view.active{display:block;}
+
+  /* ---------- Breadcrumb ---------- */
+  .crumb{font-size:13px;color:rgba(255,255,255,.75);display:flex;gap:6px;align-items:center;padding-top:18px;}
+  .crumb b{color:#fff;font-weight:600;}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    background:linear-gradient(180deg, rgba(8,16,34,.55), rgba(8,16,34,.86)),
+      url('https://images.unsplash.com/photo-1541343672885-9be56236302a?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat;
+    color:#fff;padding-bottom:34px;
+  }
+  .hero-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:28px;align-items:start;padding-top:14px;}
+  .badge-pill{
+    display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);
+    padding:6px 14px;border-radius:999px;font-size:12.5px;font-weight:700;letter-spacing:.3px;margin:16px 0 14px;
+    backdrop-filter:blur(2px);
+  }
+  .hero h1{font-size:38px;line-height:1.12;margin:0 0 10px;font-weight:800;letter-spacing:-.5px;}
+  .hero .sub{font-size:16.5px;color:rgba(255,255,255,.92);margin:0 0 8px;font-weight:500;}
+  .hero .fine{font-size:14px;color:rgba(255,255,255,.72);max-width:560px;}
+  .hero-notice{
+    background:rgba(12,26,54,.72);border:1px solid rgba(255,255,255,.18);
+    border-radius:var(--radius);padding:18px 20px;backdrop-filter:blur(6px);margin-top:14px;
+  }
+  .hero-notice .h{display:flex;align-items:center;gap:9px;font-weight:700;font-size:15px;margin-bottom:8px;}
+  .hero-notice .icb{width:20px;height:20px;border-radius:50%;background:#2f6fee;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex:none;}
+  .hero-notice p{font-size:13.4px;color:rgba(255,255,255,.85);margin:0 0 8px;}
+  .hero-notice p:last-child{margin-bottom:0;}
+
+  /* ---------- Alert banner ---------- */
+  .banner{
+    background:var(--amber-50);border:1px solid #fbe4ba;border-radius:var(--radius);
+    padding:18px 22px;margin-top:-26px;position:relative;z-index:2;
+    display:flex;align-items:center;justify-content:space-between;gap:20px;box-shadow:var(--shadow-md);
+  }
+  .banner-left .t1{color:#b45309;font-weight:800;font-size:15.5px;display:flex;align-items:center;gap:8px;}
+  .banner-left .t1 span.sm{color:var(--ink-700);font-weight:600;font-size:13.5px;margin-left:8px;}
+  .banner-left p{margin:8px 0 0;font-size:13.5px;color:var(--ink-700);}
+  .banner-left p b{color:var(--ink-900);}
+  .banner-right{font-size:30px;flex:none;}
+
+  /* ---------- Fact strip ---------- */
+  .facts{
+    display:grid;grid-template-columns:repeat(5,1fr);gap:0;
+    background:var(--white);border:1px solid var(--ink-100);border-radius:var(--radius);
+    margin-top:20px;box-shadow:var(--shadow-sm);overflow:hidden;
+  }
+  .fact{padding:22px 16px;text-align:center;border-right:1px solid var(--ink-100);}
+  .fact:last-child{border-right:none;}
+  .fact .ic{width:38px;height:38px;border-radius:50%;background:var(--blue-600);color:#fff;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-size:16px;}
+  .fact .lbl{font-weight:700;font-size:14px;color:var(--ink-900);}
+  .fact .desc{font-size:12px;color:var(--ink-500);margin-top:5px;line-height:1.4;}
+
+  /* ---------- Main layout ---------- */
+  .main-grid{display:grid;grid-template-columns:1fr 330px;gap:22px;margin:22px 0 60px;align-items:start;}
+
+  /* Tabs */
+  .subtabs{display:flex;gap:8px;background:var(--white);border:1px solid var(--ink-100);border-radius:12px;padding:6px;margin-bottom:16px;box-shadow:var(--shadow-sm);}
+  .subtab{flex:1;border:none;background:transparent;padding:12px 10px;border-radius:9px;font-weight:700;font-size:13.6px;color:var(--ink-500);display:flex;align-items:center;justify-content:center;gap:7px;}
+  .subtab.active{background:var(--blue-600);color:#fff;}
+  .panel{background:var(--white);border:1px solid var(--ink-100);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow-sm);}
+  .panel h2{font-size:20px;margin:0 0 14px;color:var(--navy-900);}
+  .panel h3{font-size:15.5px;margin:22px 0 10px;color:var(--navy-900);}
+  .panel p{color:var(--ink-700);font-size:14px;}
+
+  /* Overview */
+  .ov-flag{display:grid;grid-template-columns:1.3fr .9fr;gap:20px;align-items:center;margin-bottom:8px;}
+  .ov-flag img{border-radius:12px;box-shadow:var(--shadow-sm);}
+  .dest-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:12px;}
+  .dest-card{border-radius:12px;overflow:hidden;border:1px solid var(--ink-100);}
+  .dest-card img{height:120px;object-fit:cover;}
+  .dest-card .body{padding:10px 12px;}
+  .dest-card .name{font-weight:700;font-size:13.5px;}
+  .dest-card .d{font-size:12px;color:var(--ink-500);margin-top:2px;}
+
+  .steps5{display:flex;justify-content:space-between;margin-top:14px;position:relative;}
+  .steps5::before{content:"";position:absolute;top:22px;left:38px;right:38px;height:1px;background:repeating-linear-gradient(to right, var(--ink-300) 0 6px, transparent 6px 12px);}
+  .step5{flex:1;text-align:center;position:relative;z-index:1;}
+  .step5 .circ{width:44px;height:44px;border-radius:50%;background:var(--blue-50);border:2px solid var(--blue-600);color:var(--blue-600);display:flex;align-items:center;justify-content:center;margin:0 auto 8px;font-weight:700;background:#fff;}
+  .step5 .lbl{font-size:12.5px;font-weight:700;color:var(--ink-900);}
+
+  .hl-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:14px;}
+  .hl{background:var(--blue-50);border-radius:12px;padding:16px 12px;text-align:center;}
+  .hl .ic{font-size:20px;margin-bottom:8px;}
+  .hl .t{font-weight:700;font-size:12.6px;color:var(--navy-900);}
+  .hl .d{font-size:11.5px;color:var(--ink-500);margin-top:4px;line-height:1.35;}
+
+  .info-note{background:var(--blue-50);border:1px solid #d7e4fb;border-radius:12px;padding:14px 16px;margin-top:20px;font-size:13px;color:var(--ink-700);display:flex;gap:10px;}
+  .info-note b{color:var(--navy-900);}
+
+  /* Documents */
+  .doc-group{border:1px solid var(--ink-100);border-radius:12px;padding:16px;margin-bottom:16px;}
+  .doc-group.required{background:#f4fbf6;border-color:#cdeedb;}
+  .doc-group.extra{background:#fff9ef;border-color:#f7e4bd;}
+  .doc-head{display:flex;align-items:center;gap:9px;font-weight:800;font-size:14.5px;margin-bottom:4px;}
+  .doc-head .ic{width:26px;height:26px;border-radius:7px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;}
+  .doc-group.required .ic{background:var(--green-600);}
+  .doc-group.extra .ic{background:var(--amber-500);}
+  .doc-sub{font-size:12.6px;color:var(--ink-500);margin:0 0 12px 35px;}
+  .acc{background:#fff;border:1px solid var(--ink-100);border-radius:9px;margin-bottom:8px;overflow:hidden;}
+  .acc-head{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;font-weight:600;font-size:13.6px;}
+  .acc-head .l{display:flex;align-items:center;gap:10px;}
+  .acc-body{max-height:0;overflow:hidden;transition:max-height .2s ease;font-size:12.8px;color:var(--ink-700);padding:0 14px;}
+  .acc-body inner{display:block;}
+  .acc.open .acc-body{max-height:200px;padding-bottom:14px;}
+  .acc .chev{transition:.2s;color:var(--ink-500);}
+  .acc.open .chev{transform:rotate(180deg);}
+
+  /* Entry & Exit */
+  .callout{background:var(--red-50);border:1px solid #f7c6cb;border-radius:12px;padding:14px 16px;margin:14px 0 18px;}
+  .callout .lbl{font-size:11px;font-weight:800;color:#b91c1c;letter-spacing:.4px;margin-bottom:6px;}
+  .callout p{margin:0;font-size:13.4px;color:var(--ink-800,#3b2224);}
+  ul.rules{margin:10px 0 0;padding-left:20px;}
+  ul.rules li{font-size:13.6px;color:var(--ink-700);margin-bottom:8px;}
+
+  .calc-box{
+    background:linear-gradient(135deg,var(--navy-900),var(--blue-600));
+    border-radius:14px;padding:20px 22px;color:#fff;margin:18px 0;
+  }
+  .calc-title{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13.6px;margin-bottom:12px;}
+  .calc-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap;}
+  .calc-row label{font-size:12.6px;color:rgba(255,255,255,.85);display:block;margin-bottom:6px;}
+  .calc-input{
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:9px;
+    padding:10px 12px;color:#fff;width:220px;font-size:14px;
+  }
+  .calc-input::placeholder{color:rgba(255,255,255,.6);}
+  .calc-result{margin-left:auto;text-align:right;}
+  .calc-result .num{font-size:30px;font-weight:800;color:var(--amber-500);line-height:1;}
+  .calc-result .lbl2{font-size:11px;color:rgba(255,255,255,.75);letter-spacing:.4px;margin-top:4px;}
+  .calc-disc{font-size:11.5px;color:rgba(255,255,255,.65);margin-top:12px;}
+
+  .cons-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px;}
+  .cons{background:var(--red-50);border:1px solid #f7c6cb;border-radius:12px;padding:14px 16px;}
+  .cons .ic{color:#dc2626;font-size:16px;margin-bottom:6px;}
+  .cons .t{font-weight:700;font-size:13.2px;color:#7f1d1d;}
+  .cons .d{font-size:12.2px;color:#8a4b4e;margin-top:4px;}
+
+  .applies-note{background:var(--green-50);border:1px solid #bfe9cf;border-radius:12px;padding:14px 16px;margin-top:16px;font-size:13.2px;color:#1e6b3f;}
+  .applies-note ul{margin:8px 0 0;padding-left:20px;}
+  .applies-note li{margin-bottom:3px;}
+
+  /* Sidebar */
+  .side-card{background:var(--white);border:1px solid var(--ink-100);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow-sm);margin-bottom:18px;}
+  .side-card h4{margin:0 0 2px;font-size:15px;color:var(--navy-900);}
+  .price-tag{font-size:11.5px;color:var(--ink-500);margin-top:10px;}
+  .price{font-size:34px;font-weight:800;color:var(--navy-900);margin:2px 0;}
+  .price span{font-size:13px;font-weight:600;color:var(--ink-500);}
+  .price-note{font-size:12px;color:var(--ink-500);margin-bottom:14px;}
+  .incl{list-style:none;margin:0 0 16px;padding:0;}
+  .incl li{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--ink-700);margin-bottom:9px;}
+  .incl li::before{content:"✓";color:var(--green-600);font-weight:800;flex:none;}
+  .btn-primary{width:100%;background:var(--blue-600);color:#fff;border:none;border-radius:10px;padding:13px;font-weight:700;font-size:14.5px;}
+  .btn-primary:hover{background:#164bc4;}
+  .secure{text-align:center;font-size:11.5px;color:var(--ink-500);margin-top:10px;}
+  .stars{color:var(--amber-500);font-size:15px;}
+  .rating-num{font-size:26px;font-weight:800;color:var(--navy-900);}
+  .rating-based{font-size:11.5px;color:var(--ink-500);margin-bottom:12px;}
+  .review{border-top:1px solid var(--ink-100);padding-top:10px;margin-top:10px;}
+  .review .who{font-weight:700;font-size:13px;}
+  .review .txt{font-size:12.4px;color:var(--ink-500);margin-top:2px;}
+  .view-all{display:block;text-align:right;font-size:12.6px;color:var(--blue-600);font-weight:700;margin-top:10px;}
+  .contact-row{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--ink-700);margin-top:10px;}
+  .contact-row b{display:block;color:var(--navy-900);}
+
+  /* ---------- Dashboard ---------- */
+  .dash-head{display:flex;align-items:center;justify-content:space-between;margin:24px 0 16px;}
+  .dash-head h1{font-size:24px;margin:0;color:var(--navy-900);}
+  .dash-head p{font-size:13.5px;color:var(--ink-500);margin:4px 0 0;}
+  .dash-new{background:var(--navy-900);color:#fff;border:none;padding:11px 18px;border-radius:9px;font-weight:700;font-size:13.5px;}
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px;padding-bottom:60px;}
+  .card{background:#fff;border:1px solid var(--ink-100);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow-sm);}
+  .card-top{display:flex;justify-content:space-between;align-items:flex-start;}
+  .card-top .icn{width:38px;height:38px;border-radius:9px;background:var(--navy-900);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;}
+  .card-top .name{font-weight:700;font-size:14.5px;margin-top:8px;}
+  .card-top .ref{font-size:11.5px;color:var(--ink-500);}
+  .status-pill{font-size:11px;font-weight:700;padding:5px 10px;border-radius:999px;white-space:nowrap;}
+  .status-pending{background:var(--amber-50);color:#b45309;}
+  .status-paid{background:var(--green-50);color:var(--green-600);}
+  .svc-row{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0;}
+  .svc{background:var(--green-50);color:var(--green-600);font-size:11.5px;font-weight:700;padding:5px 10px;border-radius:999px;display:flex;align-items:center;gap:5px;}
+  .kv{display:flex;justify-content:space-between;font-size:13px;padding:6px 0;color:var(--ink-500);}
+  .kv b{color:var(--ink-900);font-weight:600;}
+  .amt-box{background:var(--paper);border-radius:10px;padding:12px 14px;margin-top:12px;}
+  .amt-row{display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;}
+  .amt-total{font-weight:800;font-size:15px;color:var(--navy-900);}
+  .amt-paid{color:var(--green-600);font-weight:700;}
+  .amt-due{color:var(--blue-600);font-weight:800;}
+  .bar{height:5px;border-radius:3px;background:var(--ink-100);margin-top:8px;overflow:hidden;}
+  .bar i{display:block;height:100%;background:var(--green-600);}
+  .pct{font-size:11px;color:var(--ink-500);margin-top:5px;}
+  .card-actions{display:flex;gap:10px;margin-top:14px;}
+  .btn-pay{flex:1;background:var(--green-600);color:#fff;border:none;padding:11px;border-radius:9px;font-weight:700;font-size:13px;}
+  .btn-view{flex:1;background:var(--blue-600);color:#fff;border:none;padding:11px;border-radius:9px;font-weight:700;font-size:13px;}
+  .empty{text-align:center;padding:60px 20px;color:var(--ink-500);}
+
+  /* ---------- Modal ---------- */
+  .modal-bg{position:fixed;inset:0;background:rgba(10,18,36,.6);display:none;align-items:flex-start;justify-content:center;z-index:100;padding:40px 16px;overflow:auto;}
+  .modal-bg.open{display:flex;}
+  .modal{background:#fff;border-radius:16px;max-width:760px;width:100%;box-shadow:var(--shadow-lg);overflow:hidden;transition:max-width .15s ease;}
+  .modal.vd-modal{max-width:860px;}
+  .modal.modal-wide{max-width:1040px;}
+  .modal-head{padding:20px 26px;border-bottom:1px solid var(--ink-100);display:flex;justify-content:space-between;align-items:center;}
+  .modal-head h3{margin:0;font-size:17px;color:var(--navy-900);}
+  .modal-close{border:none;background:var(--ink-100);width:30px;height:30px;border-radius:50%;font-size:15px;color:var(--ink-700);}
+  .modal-body{padding:24px 26px;max-height:70vh;overflow:auto;}
+  .modal-foot{padding:16px 26px;border-top:1px solid var(--ink-100);display:flex;justify-content:space-between;gap:10px;}
+  .wiz-steps{display:flex;gap:6px;padding:16px 26px 0;}
+  .wiz-step{flex:1;height:4px;border-radius:3px;background:var(--ink-100);}
+  .wiz-step.done{background:var(--blue-600);}
+
+  .frow{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
+  .fgroup{display:flex;flex-direction:column;gap:6px;}
+  .fgroup.full{grid-column:1/-1;}
+  .fgroup label{font-size:12.5px;font-weight:700;color:var(--ink-700);}
+  .fgroup input, .fgroup select{
+    border:1px solid var(--ink-300);border-radius:8px;padding:10px 11px;font-size:13.5px;color:var(--ink-900);
+    font-family:inherit;background:#fff;
+  }
+  .fgroup input:focus, .fgroup select:focus{outline:2px solid var(--blue-500);outline-offset:1px;border-color:var(--blue-500);}
+  .stepper-field{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--ink-100);border-radius:10px;padding:12px 14px;margin-bottom:10px;}
+  .stepper-field .lab b{display:block;font-size:13.6px;}
+  .stepper-field .lab span{font-size:11.5px;color:var(--ink-500);}
+  .stepper-ctl{display:flex;align-items:center;gap:12px;}
+  .stepper-ctl button{width:30px;height:30px;border-radius:50%;border:1px solid var(--blue-600);background:#fff;color:var(--blue-600);font-size:16px;font-weight:700;line-height:1;}
+  .stepper-ctl .val{width:16px;text-align:center;font-weight:700;}
+  .section-lbl{font-size:11.5px;font-weight:800;color:var(--blue-600);letter-spacing:.5px;margin:18px 0 10px;text-transform:uppercase;}
+  .traveler-card{border:1px solid var(--ink-100);border-radius:12px;padding:18px;margin-bottom:16px;}
+  .traveler-head{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+  .traveler-head .pill{background:var(--blue-50);color:var(--blue-600);font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;}
+  .traveler-head b{font-size:14.5px;}
+  .req-note{background:var(--blue-50);border:1px solid #d7e4fb;border-radius:10px;padding:12px 14px;font-size:12.6px;color:var(--ink-700);margin-top:6px;}
+  .btn-sm-outline{background:#fff;border:1px solid var(--ink-300);padding:10px 18px;border-radius:9px;font-weight:700;font-size:13.5px;color:var(--ink-700);}
+  .btn-sm-blue{background:var(--blue-600);color:#fff;border:none;padding:10px 20px;border-radius:9px;font-weight:700;font-size:13.5px;}
+
+  /* view details modal */
+  .vd-section{margin-bottom:16px;border:1px solid var(--ink-100);border-radius:12px;padding:20px 22px;background:#fff;}
+  .vd-section h5{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--blue-600);margin:0 0 14px;font-weight:800;}
+  .vd-narrow{max-width:680px;margin:0 auto;}
+  .vd-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;}
+  .vd-item{font-size:13px;padding:12px 14px;background:var(--paper);border:1px solid var(--ink-100);border-radius:9px;}
+  .vd-item span{display:block;color:var(--ink-500);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.3px;margin-bottom:5px;}
+  .vd-item b{color:var(--ink-900);font-weight:600;font-size:13.5px;line-height:1.35;}
+  .vd-traveler{border:1px solid var(--ink-100);border-radius:10px;padding:14px 16px;margin-bottom:12px;}
+
+  /* vertical tab layout for view-details (trip / traveler tabs) */
+  .vd-nav{width:180px;flex:none;}
+  .vd-pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;}
+  .vd-pill{border:1px solid var(--ink-300);background:#fff;padding:7px 14px;border-radius:999px;font-size:12.5px;font-weight:700;color:var(--ink-700);}
+  .vd-pill.active{background:var(--blue-600);border-color:var(--blue-600);color:#fff;}
+  .vd-same-tag{display:inline-flex;align-items:center;gap:6px;background:var(--green-50);color:var(--green-600);font-size:11.5px;font-weight:700;padding:5px 10px;border-radius:999px;margin-bottom:12px;}
+  .bg-answer{display:flex;align-items:center;gap:8px;font-size:12.6px;font-weight:700;margin-bottom:6px;}
+  .bg-answer .yn{padding:3px 10px;border-radius:999px;font-size:11px;}
+  .bg-answer .yn.no{background:var(--green-50);color:var(--green-600);}
+  .bg-answer .yn.yes{background:var(--red-50);color:#b91c1c;}
+
+  /* horizontal top tab bar for View Details modal */
+  .vd-tabbar{display:flex;gap:24px;padding:0 26px;border-bottom:1px solid var(--ink-100);}
+  .vd-tabbtn{border:none;background:transparent;padding:14px 2px;font-weight:700;font-size:13.5px;color:var(--ink-500);border-bottom:2px solid transparent;}
+  .vd-tabbtn.active{color:var(--blue-600);border-bottom-color:var(--blue-600);}
+
+  /* locked additional-info state */
+  .locked-box{text-align:center;padding:50px 30px;}
+  .locked-box h4{margin:6px 0 8px;font-size:16px;color:var(--navy-900);}
+  .locked-box p{font-size:13.4px;color:var(--ink-500);max-width:420px;margin:0 auto;}
+
+  /* traveler selector cards (post-payment additional info) */
+  .trav-row{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px;margin-bottom:20px;}
+  .trav-card{flex:none;width:152px;min-height:128px;display:flex;flex-direction:column;justify-content:space-between;border:1.5px solid var(--ink-100);border-radius:12px;padding:12px;cursor:pointer;transition:.15s;}
+  .trav-card.active{border-color:var(--blue-600);box-shadow:0 0 0 3px var(--blue-50);}
+  .trav-avatar{width:32px;height:32px;border-radius:50%;background:var(--navy-900);color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none;}
+  .trav-badge{font-size:9.5px;font-weight:800;color:var(--blue-600);background:var(--blue-50);padding:3px 7px;border-radius:999px;letter-spacing:.3px;white-space:nowrap;}
+  .trav-name{font-weight:700;font-size:13px;margin-top:8px;line-height:1.3;}
+  .trav-age{font-size:11px;color:var(--ink-500);}
+  .trav-status{font-size:11px;color:var(--ink-500);margin-top:6px;font-weight:600;}
+
+  /* additional information 3-column layout */
+  .ai-grid{display:grid;grid-template-columns:196px 1fr 224px;gap:26px;align-items:start;}
+  .ai-nav{display:flex;flex-direction:column;gap:3px;border-right:1px solid var(--ink-100);padding-right:16px;}
+  .ai-navbtn{display:flex;align-items:center;gap:8px;justify-content:space-between;width:100%;text-align:left;border:none;background:transparent;padding:11px 10px;border-radius:8px;font-size:12.6px;font-weight:700;color:var(--ink-500);}
+  .ai-navbtn.active{background:var(--blue-50);color:var(--blue-600);}
+  .ai-navbtn .chk{color:var(--green-600);flex:none;}
+  .ai-content{min-width:0;border:1px solid var(--ink-100);border-radius:12px;padding:20px 22px;background:#fff;}
+  .ai-side{display:flex;flex-direction:column;gap:14px;}
+  .side-mini{border:1px solid var(--ink-100);border-radius:12px;padding:16px;}
+  .saved-card{background:var(--green-50);border-color:#bfe9cf;}
+  .mini-kv{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:12px;padding:7px 0;border-bottom:1px solid rgba(22,163,74,.15);}
+  .mini-kv span{color:#1e6b3f;font-weight:600;flex:none;}
+  .mini-kv b{color:var(--ink-900);font-weight:700;text-align:right;}
+
+  @media(max-width:820px){
+    .ai-grid{grid-template-columns:1fr;}
+    .ai-nav{flex-direction:row;flex-wrap:wrap;border-right:none;border-bottom:1px solid var(--ink-100);padding:0 0 10px;}
+  }
+
+  /* Y/N radio toggle used in the wizard */
+  .yn-toggle{display:flex;gap:10px;margin-top:2px;}
+  .yn-opt{border:1px solid var(--ink-300);border-radius:9px;padding:9px 18px;font-size:13px;font-weight:700;color:var(--ink-700);background:#fff;cursor:pointer;display:flex;align-items:center;gap:7px;}
+  .yn-opt input{margin:0;}
+  .yn-opt.checked{border-color:var(--blue-600);background:var(--blue-50);color:var(--blue-600);}
+  .cond-block{border-left:3px solid var(--blue-500);background:var(--blue-50);border-radius:0 10px 10px 0;padding:14px 16px;margin:10px 0 4px;display:none;}
+  .cond-block.show{display:block;}
+  .q-block{border:1px solid var(--ink-100);border-radius:12px;padding:16px 18px;margin-bottom:14px;}
+  .q-block .qlabel{font-size:13.6px;font-weight:700;color:var(--ink-900);margin-bottom:10px;}
+  .same-as-row{display:flex;align-items:center;justify-content:space-between;background:var(--blue-50);border:1px solid #d7e4fb;border-radius:10px;padding:12px 14px;margin-bottom:16px;}
+  .same-as-row label{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--navy-900);}
+  .toggle-switch{position:relative;width:42px;height:24px;flex:none;}
+  .toggle-switch input{opacity:0;width:0;height:0;}
+  .toggle-slider{position:absolute;inset:0;background:var(--ink-300);border-radius:999px;transition:.2s;cursor:pointer;}
+  .toggle-slider::before{content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s;}
+  .toggle-switch input:checked + .toggle-slider{background:var(--blue-600);}
+  .toggle-switch input:checked + .toggle-slider::before{transform:translateX(18px);}
+  .declare-row{display:flex;align-items:flex-start;gap:10px;background:var(--paper);border-radius:10px;padding:14px 16px;margin-top:16px;font-size:13px;color:var(--ink-700);}
+  .declare-row input{margin-top:3px;}
+  .checklist{list-style:none;padding:0;margin:0 0 16px;}
+  .checklist li{display:flex;gap:8px;font-size:13.4px;color:var(--ink-700);padding:8px 0;border-bottom:1px solid var(--ink-100);}
+  .checklist li:last-child{border-bottom:none;}
+
+  @media(max-width:920px){
+    .hero-grid{grid-template-columns:1fr;}
+    .main-grid{grid-template-columns:1fr;}
+    .facts{grid-template-columns:repeat(2,1fr);}
+    .fact{border-bottom:1px solid var(--ink-100);}
+    .hl-grid{grid-template-columns:repeat(2,1fr);}
+    .dest-row{grid-template-columns:1fr;}
+    .steps5{flex-wrap:wrap;gap:14px;}
+    .steps5::before{display:none;}
+    .frow{grid-template-columns:1fr;}
+    .cons-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ APP NAV ============ -->
+<div class="appnav">
+  <div class="appnav-inner">
+    <div class="appnav-brand"><span class="dot"></span> YourVisaSupport</div>
+    <div class="appnav-tabs">
+      <button class="appnav-tab active" data-view="site">ETIAS Info</button>
+      <button class="appnav-tab" data-view="dash">My Dashboard</button>
+    </div>
+    <button class="appnav-cta" onclick="openWizard()">Get Assistance</button>
+  </div>
+</div>
+
+<!-- ============ SITE VIEW ============ -->
+<div class="view active" id="view-site">
+
+  <div class="hero">
+    <div class="wrap">
+      <div class="crumb">Home <span>›</span> Travel Authorization <span>›</span> <b>ETIAS</b></div>
+      <div class="hero-grid">
+        <div>
+          <span class="badge-pill">ETIAS Guidance Service</span>
+          <h1>ETIAS Assistance &amp; Information</h1>
+          <p class="sub">Your guide to the European Travel Information and Authorization System</p>
+          <p class="fine">Expert guidance, eligibility checks and updates until ETIAS officially launches.</p>
+        </div>
+        <div class="hero-notice">
+          <div class="h"><span class="icb">i</span> ETIAS is currently NOT operational.</div>
+          <p>The European Union has announced ETIAS, but a confirmed start date has not been published. Applications are not open and cannot be submitted at this time.</p>
+          <p>Our assistance service provides eligibility checks, travel guidance, updates, and notification the moment ETIAS officially launches.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="banner">
+      <div class="banner-left">
+        <div class="t1">⚠ ETIAS has not launched yet. <span class="sm">Official ETIAS applications are currently unavailable.</span></div>
+        <p>We are a guidance service providing information, eligibility checks and updates until ETIAS officially launches.</p>
+        <p><b>The $10 fee covers our guidance service only and does not include any future government fee.</b></p>
+      </div>
+      <div class="banner-right">📢</div>
+    </div>
+
+    <div class="facts">
+      <div class="fact"><div class="ic">🌍</div><div class="lbl">ETIAS Required</div><div class="desc">For eligible travelers from visa-exempt countries.</div></div>
+      <div class="fact"><div class="ic">◎</div><div class="lbl">ETIAS</div><div class="desc">European Travel Information and Authorization System (Not a Visa)</div></div>
+      <div class="fact"><div class="ic">€</div><div class="lbl">Official Fee (Govt.)</div><div class="desc">€20 (Non‑refundable, free under 18 / over 70)</div></div>
+      <div class="fact"><div class="ic">⏱</div><div class="lbl">Maximum Stay</div><div class="desc">90 Days within any 180‑day period</div></div>
+      <div class="fact"><div class="ic">⇄</div><div class="lbl">Entry Type</div><div class="desc">Multiple Entry</div></div>
+    </div>
+
+    <div class="main-grid">
+      <!-- LEFT: tabs + panels -->
+      <div>
+        <div class="subtabs">
+          <button class="subtab active" data-tab="overview">👤 Overview</button>
+          <button class="subtab" data-tab="documents">📄 Documents Required</button>
+          <button class="subtab" data-tab="rules">📅 Entry &amp; Exit Rules</button>
+        </div>
+
+        <!-- OVERVIEW -->
+        <div class="panel tabpanel" id="tab-overview">
+          <h2>What is ETIAS?</h2>
+          <div class="ov-flag">
+            <p>ETIAS (European Travel Information and Authorization System) is an electronic travel authorization introduced by the European Union for travelers from visa‑exempt countries.<br><br>It is not a visa, and is intended for short‑term travel, tourism, business, transit, or family visits.</p>
+            <img src="https://images.unsplash.com/photo-1601918774946-25832a4be0d6?q=80&w=600&auto=format&fit=crop" alt="European Union flag">
+          </div>
+
+          <h3>📍 Popular Destinations in Europe</h3>
+          <div class="dest-row">
+            <div class="dest-card">
+              <img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?q=80&w=500&auto=format&fit=crop" alt="Paris, France">
+              <div class="body"><div class="name">Paris, France</div><div class="d">The city of lights and romance</div></div>
+            </div>
+            <div class="dest-card">
+              <img src="https://images.unsplash.com/photo-1552832230-c0197dd311b5?q=80&w=500&auto=format&fit=crop" alt="Rome, Italy">
+              <div class="body"><div class="name">Rome, Italy</div><div class="d">Historic charm and timeless beauty</div></div>
+            </div>
+            <div class="dest-card">
+              <img src="https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?q=80&w=500&auto=format&fit=crop" alt="Santorini, Greece">
+              <div class="body"><div class="name">Santorini, Greece</div><div class="d">Stunning views and crystal waters</div></div>
+            </div>
+          </div>
+
+          <h3>How Our ETIAS Assistance Service Works</h3>
+          <div class="steps5">
+            <div class="step5"><div class="circ">1</div><div class="lbl">Check Your<br>Eligibility</div></div>
+            <div class="step5"><div class="circ">2</div><div class="lbl">Submit Your<br>Information</div></div>
+            <div class="step5"><div class="circ">3</div><div class="lbl">Expert Review &amp;<br>Guidance</div></div>
+            <div class="step5"><div class="circ">4</div><div class="lbl">Stay<br>Updated</div></div>
+            <div class="step5"><div class="circ">5</div><div class="lbl">Apply with<br>Confidence</div></div>
+          </div>
+
+          <h3>Key Highlights</h3>
+          <div class="hl-grid">
+            <div class="hl"><div class="ic">📅</div><div class="t">Valid for up to 3 years</div><div class="d">or until your passport expires (whichever comes first).</div></div>
+            <div class="hl"><div class="ic">🌐</div><div class="t">Multiple Entry</div><div class="d">Multiple entries do not increase the maximum 90‑day stay.</div></div>
+            <div class="hl"><div class="ic">⏱</div><div class="t">Stay up to 90 days</div><div class="d">Within any rolling 180‑day period.</div></div>
+            <div class="hl"><div class="ic">✅</div><div class="t">Pre‑travel Authorization</div><div class="d">Ensures safer and smoother travel to Europe.</div></div>
+            <div class="hl"><div class="ic">ℹ</div><div class="t">Not a Guarantee of Entry</div><div class="d">Final entry decision is made by border officials.</div></div>
+          </div>
+
+          <div class="info-note"><span>ℹ</span><div><b>ETIAS is currently not available.</b> We will notify you as soon as the official application process opens. You can count on us for accurate information, updates, and expert guidance.</div></div>
+        </div>
+
+        <!-- DOCUMENTS -->
+        <div class="panel tabpanel" id="tab-documents" style="display:none;">
+          <h2>Documents &amp; Information Required for ETIAS</h2>
+
+          <div class="doc-group required">
+            <div class="doc-head"><span class="ic">📋</span> Required Information</div>
+            <p class="doc-sub">The following information is mandatory for all ETIAS applications.</p>
+
+            <div class="acc" onclick="toggleAcc(this)">
+              <div class="acc-head"><span class="l">🛂 1. Valid Passport</span><span class="chev">⌄</span></div>
+              <div class="acc-body">A machine‑readable, biometric passport valid for at least 3 months beyond your planned departure from the Schengen Area, issued within the last 10 years.</div>
+            </div>
+            <div class="acc" onclick="toggleAcc(this)">
+              <div class="acc-head"><span class="l">👤 2. Personal Information</span><span class="chev">⌄</span></div>
+              <div class="acc-body">Full legal name, date and place of birth, gender, and nationality exactly as they appear on your passport.</div>
+            </div>
+            <div class="acc" onclick="toggleAcc(this)">
+              <div class="acc-head"><span class="l">✉ 3. Contact Details</span><span class="chev">⌄</span></div>
+              <div class="acc-body">A valid email address and phone number so we can reach you with eligibility results and updates.</div>
+            </div>
+            <div class="acc" onclick="toggleAcc(this)">
+              <div class="acc-head"><span class="l">✈ 4. Travel Information</span><span class="chev">⌄</span></div>
+              <div class="acc-body">Your first intended country of entry, planned travel dates, and accommodation details, where available.</div>
+            </div>
+            <div class="acc" onclick="toggleAcc(this)">
+              <div class="acc-head"><span class="l">🛡 5. Background Questions</span><span class="chev">⌄</span></div>
+              <div class="acc-body">Standard security and health background questions covering past convictions, travel to conflict zones, and immigration refusals.</div>
+            </div>
+          </div>
+
+          <div class="doc-group extra">
+            <div class="doc-head"><span class="ic">⚠</span> Additional Information (If Required)</div>
+            <p class="doc-sub">In some cases, the following information may be requested.</p>
+
+            <div class="acc" onclick="toggleAcc(this)">
+              <div class="acc-head"><span class="l">💼 Employment Details</span><span class="chev">⌄</span></div>
+              <div class="acc-body">Current occupation, employer name, and address, if requested during eligibility review.</div>
+            </div>
+            <div class="acc" onclick="toggleAcc(this)">
+              <div class="acc-head"><span class="l">📝 Criminal History Declaration</span><span class="chev">⌄</span></div>
+              <div class="acc-body">Disclosure of any prior criminal convictions in the last 10 years, where applicable.</div>
+            </div>
+            <div class="acc" onclick="toggleAcc(this)">
+              <div class="acc-head"><span class="l">🌐 Previous Travel Information</span><span class="chev">⌄</span></div>
+              <div class="acc-body">Details of recent visits to Schengen countries or other travel history that may be relevant to your application.</div>
+            </div>
+            <div class="acc" onclick="toggleAcc(this)">
+              <div class="acc-head"><span class="l">🔍 Manual Review Information</span><span class="chev">⌄</span></div>
+              <div class="acc-body">Supplementary documents requested only if your application is flagged for manual review by the ETIAS Central Unit.</div>
+            </div>
+          </div>
+
+          <div class="info-note"><span>ℹ</span><div><b>Important:</b> ETIAS approval does not guarantee entry into the Schengen Area. Border authorities may request supporting evidence such as accommodation details, onward travel or sufficient financial means upon arrival.</div></div>
+        </div>
+
+        <!-- ENTRY & EXIT RULES -->
+        <div class="panel tabpanel" id="tab-rules" style="display:none;">
+          <h2>Understanding the Schengen 90/180‑Day Rule</h2>
+          <p>If you are travelling to the Schengen Area with a valid ETIAS travel authorisation, you may stay for up to 90 days within any rolling 180‑day period. This limit applies across all Schengen member countries combined.</p>
+
+          <div class="callout">
+            <div class="lbl">EXAMPLE SCENARIO</div>
+            <p>If you enter the Schengen Area on 1 January and remain for 90 consecutive days, you must leave after your 90th day. You may return only when enough days have passed so that your total stay during the previous 180 days is less than 90 days.</p>
+          </div>
+
+          <ul class="rules">
+            <li>The 90‑day limit applies across all Schengen member countries combined.</li>
+            <li>A valid ETIAS travel authorisation generally allows multiple entries during its validity period. However, multiple entries do not increase the maximum permitted stay of 90 days within any rolling 180‑day period.</li>
+            <li>Both your date of entry and date of exit count towards your total stay.</li>
+            <li>Your available days are calculated on a rolling 180‑day basis, with days becoming available again as earlier travel falls outside the 180‑day window.</li>
+          </ul>
+
+          <div class="calc-box">
+            <div class="calc-title">🧮 Quick Calculator</div>
+            <p style="font-size:12.6px;color:rgba(255,255,255,.85);margin:-4px 0 12px;">Enter the number of days you have spent in the Schengen Area during the last 180 days to estimate your remaining stay (maximum 90 days).</p>
+            <div class="calc-row">
+              <div>
+                <label>Days used</label>
+                <input class="calc-input" id="daysUsed" type="number" min="0" max="90" placeholder="0" oninput="calcDays()">
+              </div>
+              <div class="calc-result">
+                <div class="num" id="daysAvail">90</div>
+                <div class="lbl2">AVAILABLE DAYS</div>
+              </div>
+            </div>
+            <div class="calc-disc">Disclaimer: This calculator provides an estimate only. Final stay calculations are determined by border authorities based on your complete travel history.</div>
+          </div>
+
+          <h3>⚠ Consequences of Overstaying</h3>
+          <p style="margin-top:-6px;">Staying beyond the permitted 90 days within any rolling 180‑day period may result in immigration penalties and could affect your future travel and visa applications.</p>
+          <div class="cons-grid">
+            <div class="cons"><div class="ic">🚫</div><div class="t">Entry Restrictions</div><div class="d">Future entry into one or more Schengen countries may be restricted, particularly in cases of significant or repeated overstays.</div></div>
+            <div class="cons"><div class="ic">€</div><div class="t">Fines</div><div class="d">Some Schengen countries may impose financial penalties for overstaying.</div></div>
+            <div class="cons"><div class="ic">📁</div><div class="t">Immigration Records</div><div class="d">Your overstay may be recorded by immigration authorities and considered during future visa applications or border assessments.</div></div>
+            <div class="cons"><div class="ic">✈</div><div class="t">Removal or Deportation</div><div class="d">Serious or prolonged overstays may result in detention, removal, or deportation in accordance with the immigration laws of the country concerned.</div></div>
+          </div>
+          <div class="cons" style="margin-top:12px;">
+            <div class="ic">📄</div><div class="t">Future ETIAS applications and visa applications</div>
+            <div class="d">A previous overstay may negatively affect future ETIAS applications, Schengen visa applications, and other immigration decisions.</div>
+          </div>
+
+          <div class="applies-note">
+            <b>This calculator applies to ETIAS travelers too.</b> It calculates the 90/180‑day Schengen stay rule, which applies regardless of how someone enters the Schengen Area, whether using:
+            <ul>
+              <li>ETIAS</li>
+              <li>A Schengen Short‑Stay (Type C) visa</li>
+              <li>Another eligible short‑stay entry permission</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT sidebar -->
+      <div>
+        <div class="side-card">
+          <h4>Our ETIAS Assistance Fee</h4>
+          <div class="price-tag">Starts at</div>
+          <div class="price">$10 <span>/ Person</span></div>
+          <div class="price-note">Assistance &amp; Information Service (Not Government Fee)</div>
+          <div style="font-size:12px;font-weight:800;color:var(--ink-900);margin-bottom:8px;">What's Included</div>
+          <ul class="incl">
+            <li>Eligibility Verification</li>
+            <li>ETIAS Information &amp; Guidance</li>
+            <li>Application Preparation Guidance</li>
+            <li>Document Review</li>
+            <li>Travel Requirement Guidance</li>
+            <li>Email Support</li>
+            <li>Launch Notification</li>
+          </ul>
+          <button class="btn-primary" onclick="openWizard()">Get Assistance</button>
+          <div class="secure">🔒 Secure &amp; Confidential</div>
+        </div>
+
+        <div class="side-card">
+          <h4 style="margin-bottom:8px;">What Our Travelers Say</h4>
+          <span class="rating-num">4.8</span> <span class="stars">★★★★★</span>
+          <div class="rating-based">Based on 250+ reviews</div>
+          <div class="review"><div class="who">Priya S. <span class="stars" style="font-size:11px;">★★★★★</span></div><div class="txt">Very helpful guidance! I got all my questions answered clearly.</div></div>
+          <div class="review"><div class="who">Rohan M. <span class="stars" style="font-size:11px;">★★★★★</span></div><div class="txt">Excellent support and quick responses. Highly recommend!</div></div>
+          <div class="review"><div class="who">Anita K. <span class="stars" style="font-size:11px;">★★★★★</span></div><div class="txt">Great service! They keep me updated about ETIAS launch.</div></div>
+          <a class="view-all" href="#">View all reviews →</a>
+        </div>
+
+        <div class="side-card">
+          <h4>Need Help? Talk to an Expert</h4>
+          <div class="contact-row">📞 <b>+1 (619) 123-4567</b></div>
+          <div class="contact-row">✉ <b style="color:var(--blue-600);">help@yourvisasupport.com</b></div>
+          <div class="contact-row">🕐 Mon – Fri: 9:00 AM – 6:00 PM (EST)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ DASHBOARD VIEW ============ -->
+<div class="view" id="view-dash">
+  <div class="wrap">
+    <div class="dash-head">
+      <div>
+        <h1>My Dashboard</h1>
+        <p>Track your ETIAS guidance requests and payment status.</p>
+      </div>
+      <button class="dash-new" onclick="openWizard()">+ New Assistance Request</button>
+    </div>
+    <div class="cards" id="cardsWrap"></div>
+  </div>
+</div>
+
+<!-- ============ WIZARD MODAL ============ -->
+<div class="modal-bg" id="wizModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="wizTitle">Get ETIAS Assistance</h3>
+      <button class="modal-close" onclick="closeWizard()">✕</button>
+    </div>
+    <div class="wiz-steps">
+      <div class="wiz-step done" id="ws1"></div>
+      <div class="wiz-step" id="ws2"></div>
+      <div class="wiz-step" id="ws3"></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;padding:6px 26px 0;font-size:10.5px;font-weight:700;color:var(--ink-500);text-transform:uppercase;letter-spacing:.3px;">
+      <span>Travel</span><span>Passport &amp; Contact</span><span>Review</span>
+    </div>
+    <div class="modal-body" id="wizBody"></div>
+    <div class="modal-foot">
+      <button class="btn-sm-outline" id="wizPrev" onclick="wizPrev()">Previous</button>
+      <button class="btn-sm-blue" id="wizNext" onclick="wizNext()">Continue</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ VIEW DETAILS MODAL ============ -->
+<div class="modal-bg" id="vdModal">
+  <div class="modal vd-modal" id="vdModalBox">
+    <div class="modal-head">
+      <h3 id="vdTitle">Application Details</h3>
+      <button class="modal-close" onclick="closeVd()">✕</button>
+    </div>
+    <div class="vd-tabbar" id="vdTabbar"></div>
+    <div class="modal-body" style="max-height:74vh;">
+      <div id="vdBody"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ---------------- NAV ---------------- */
+document.querySelectorAll('.appnav-tab').forEach(t=>{
+  t.addEventListener('click',()=>{
+    document.querySelectorAll('.appnav-tab').forEach(x=>x.classList.remove('active'));
+    t.classList.add('active');
+    const v=t.dataset.view;
+    document.getElementById('view-site').classList.toggle('active', v==='site');
+    document.getElementById('view-dash').classList.toggle('active', v==='dash');
+    if(v==='dash') renderCards();
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+});
+
+/* ---------------- SUBTABS ---------------- */
+document.querySelectorAll('.subtab').forEach(t=>{
+  t.addEventListener('click',()=>{
+    document.querySelectorAll('.subtab').forEach(x=>x.classList.remove('active'));
+    t.classList.add('active');
+    document.querySelectorAll('.tabpanel').forEach(p=>p.style.display='none');
+    document.getElementById('tab-'+t.dataset.tab).style.display='block';
+  });
+});
+
+/* ---------------- ACCORDION ---------------- */
+function toggleAcc(el){ el.classList.toggle('open'); }
+
+/* ---------------- CALCULATOR ---------------- */
+function calcDays(){
+  let used = parseInt(document.getElementById('daysUsed').value)||0;
+  if(used<0) used=0; if(used>90) used=90;
+  document.getElementById('daysAvail').textContent = 90-used;
+}
+
+/* ---------------- BOOKINGS DATA ---------------- */
+let bookings = [
+  {
+    id:'seed1',
+    ref:'ETI-REQ-260721-0142',
+    numAdults:1, numChildren:0, numInfants:0,
+    mainDestination:'Germany',
+    otherCountries:['Belgium','Czechia','Denmark'],
+    purpose:'Tourism',
+    tripStart:'2026-08-02', tripEnd:'2026-08-20',
+    citizenship:'India', residence:'United States',
+    bookedOn:'21 Jul 2026',
+    travelers:[{title:'Mr', firstName:'Vishal', lastName:'Sharma', dob:'1990-04-12', pob:'Mumbai, India', gender:'Male', nationality:'India', passportNumber:'A12345B7', passportIssue:'2022-01-10', passportExpiry:'2032-01-09', email:'vishal.sharma@example.com', phone:'+1 202 555 0143',
+      address:{country:'United States', street:'221 Maple Avenue', apt:'Apt 4B', city:'Washington', state:'District of Columbia', postal:'20001'},
+      father:'Ramesh', mother:'Sunita',
+      occupation:'Employed', jobTitle:'Software Engineer', employer:'Nova Tech Inc.', education:"Bachelor's degree",
+      bg1:'No', bg2:'No', bg3:'No', bg4:'No',
+      _visited:{address:true, parent:true, employment:true, education:true, background:true}}],
+    total:10.00, paid:10.00
+  },
+  {
+    id:'seed2',
+    ref:'ETI-REQ-260725-0587',
+    numAdults:2, numChildren:1, numInfants:0,
+    mainDestination:'France',
+    otherCountries:['Italy'],
+    purpose:'Family Visit',
+    tripStart:'2026-09-10', tripEnd:'2026-09-24',
+    citizenship:'India', residence:'United States',
+    bookedOn:'25 Jul 2026',
+    travelers:[
+      {title:'Mrs', firstName:'Pooja', lastName:'Thakur', dob:'1992-11-03', pob:'Delhi, India', gender:'Female', nationality:'India', passportNumber:'B98765C2', passportIssue:'2023-03-05', passportExpiry:'2033-03-04', email:'pooja.thakur@example.com', phone:'+1 202 555 0177', address:{}, _visited:{}},
+      {title:'Mr', firstName:'Arjun', lastName:'Thakur', dob:'1990-02-18', pob:'Delhi, India', gender:'Male', nationality:'India', passportNumber:'B98765C3', passportIssue:'2023-03-05', passportExpiry:'2033-03-04', address:{}, _visited:{}},
+      {title:'Miss', firstName:'Isha', lastName:'Thakur', dob:'2016-06-22', pob:'Washington, USA', gender:'Female', nationality:'India', passportNumber:'B98765C4', passportIssue:'2023-03-05', passportExpiry:'2033-03-04', address:{}, _visited:{}}
+    ],
+    total:30.00, paid:0
+  }
+];
+
+function fmt(n){ return '$'+n.toFixed(2); }
+
+function renderCards(){
+  const wrap = document.getElementById('cardsWrap');
+  if(bookings.length===0){ wrap.innerHTML = '<div class="empty">No assistance requests yet. Click <b>“+ New Assistance Request”</b> to get started.</div>'; return; }
+  wrap.innerHTML = bookings.map((b,i)=>{
+    const due = b.total - b.paid;
+    const pct = Math.round((b.paid/b.total)*100);
+    const paidStatus = due<=0.001;
+    const primary = b.travelers[0];
+    const totalTravelers = b.numAdults+b.numChildren+b.numInfants;
+    return `
+    <div class="card">
+      <div class="card-top">
+        <div>
+          <div class="icn">🛂</div>
+          <div class="name">ETIAS Assistance Request</div>
+          <div class="ref">${b.ref}</div>
+        </div>
+        <span class="status-pill ${paidStatus?'status-paid':'status-pending'}">${paidStatus?'Payment Complete':'Payment Pending'}</span>
+      </div>
+      <div class="svc-row">
+        <span class="svc">✓ Eligibility Check</span>
+        <span class="svc">✓ Application Prep. Guidance</span>
+      </div>
+      <div class="kv"><span>Traveler Name</span><b>${primary.title} ${primary.firstName} ${primary.lastName}</b></div>
+      <div class="kv"><span>No. of travelers</span><b>${totalTravelers}</b></div>
+      <div class="kv"><span>Main Destination</span><b>${b.mainDestination}</b></div>
+      <div class="kv"><span>Other Countries</span><b>${b.otherCountries.length? b.otherCountries.join(', '):'—'}</b></div>
+      <div class="kv"><span>Planned Travel Date</span><b>${fmtDate(b.tripStart)}</b></div>
+      <div class="kv"><span>Requested On</span><b>${b.bookedOn}</b></div>
+      <div class="amt-box">
+        <div class="amt-row"><span>Total</span><span class="amt-total">${fmt(b.total)}</span></div>
+        <div class="amt-row"><span>Amount Paid</span><span class="amt-paid">${fmt(b.paid)}</span></div>
+        <div class="amt-row" style="border-top:1px dashed var(--ink-300);padding-top:6px;margin-top:2px;"><span><b>Amount Due</b></span><span class="amt-due">${fmt(due)}</span></div>
+        <div class="bar"><i style="width:${pct}%;"></i></div>
+        <div class="pct">${pct}% Paid</div>
+      </div>
+      <div class="card-actions">
+        ${paidStatus? '' : `<button class="btn-pay" onclick="payNow('${b.id}')">💳 Pay Now</button>`}
+        <button class="btn-view" onclick="viewDetails('${b.id}')">👁 View Details</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function fmtDate(iso){
+  if(!iso) return '—';
+  const d=new Date(iso+'T00:00:00');
+  return d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
+}
+
+function payNow(id){
+  const b = bookings.find(x=>x.id===id);
+  if(!b) return;
+  b.paid = b.total;
+  renderCards();
+}
+
+/* ---------------- VIEW DETAILS (tabbed) ---------------- */
+let vdActiveBooking = null;
+let vdActiveMainTab = 'trip';
+let vdActiveTravelerIdx = 0;
+let vdAiTravelerIdx = 0;
+let vdAiSection = 'address';
+
+function viewDetails(id){
+  const b = bookings.find(x=>x.id===id);
+  if(!b) return;
+  vdActiveBooking = b;
+  vdActiveMainTab = 'trip';
+  vdActiveTravelerIdx = 0;
+  vdAiTravelerIdx = 0;
+  vdAiSection = 'address';
+  document.getElementById('vdTitle').textContent = 'Application Details — ' + b.ref;
+  document.getElementById('vdModalBox').classList.remove('modal-wide');
+  renderVdTabbar();
+  renderVdContent();
+  document.getElementById('vdModal').classList.add('open');
+}
+function closeVd(){
+  if(vdActiveBooking && vdActiveMainTab==='additional'){ collectAiSection(vdActiveBooking, vdAiTravelerIdx, vdAiSection); }
+  document.getElementById('vdModal').classList.remove('open');
+  vdActiveBooking=null;
+  renderCards();
+}
+
+function isPaid(b){ return (b.total - b.paid) <= 0.001; }
+
+function renderVdTabbar(){
+  const b = vdActiveBooking;
+  const paidStatus = b ? isPaid(b) : false;
+  const tabs = [['trip','Trip Details'],['travelers','Traveler Details'],['additional', paidStatus? 'Additional Information' : 'Additional Information 🔒']];
+  document.getElementById('vdTabbar').innerHTML = tabs.map(([key,label])=>
+    `<button type="button" class="vd-tabbtn ${vdActiveMainTab===key?'active':''}" onclick="setVdTab('${key}')">${label}</button>`
+  ).join('');
+}
+function setVdTab(key){
+  if(vdActiveMainTab==='additional' && vdActiveBooking){ collectAiSection(vdActiveBooking, vdAiTravelerIdx, vdAiSection); }
+  vdActiveMainTab=key;
+  vdActiveTravelerIdx=0;
+  document.getElementById('vdModalBox').classList.toggle('modal-wide', key==='additional' && isPaid(vdActiveBooking));
+  renderVdTabbar();
+  renderVdContent();
+}
+function setVdTraveler(idx){ vdActiveTravelerIdx = idx; renderVdContent(); }
+
+function bgAnswerRow(question, answerVal, detailText){
+  const yes = answerVal==='Yes';
+  return `<div style="margin-bottom:12px;">
+    <div class="bg-answer">${question} <span class="yn ${yes?'yes':'no'}">${yes?'Yes':'No'}</span></div>
+    ${yes? `<div style="font-size:12.4px;color:var(--ink-700);padding-left:2px;">${detailText||'—'}</div>`:''}
+  </div>`;
+}
+
+function renderVdContent(){
+  const b = vdActiveBooking; if(!b) return;
+  const body = document.getElementById('vdBody');
+  const totalTravelers = b.numAdults+b.numChildren+b.numInfants;
+
+  if(vdActiveMainTab==='trip'){
+    body.innerHTML = `
+      <div class="vd-narrow">
+      <div class="vd-section">
+        <h5>Trip Details</h5>
+        <div class="vd-grid">
+          <div class="vd-item"><span>Reference No.</span><b>${b.ref}</b></div>
+          <div class="vd-item"><span>Requested On</span><b>${b.bookedOn}</b></div>
+          <div class="vd-item"><span>Main Destination</span><b>${b.mainDestination}</b></div>
+          <div class="vd-item"><span>Other Countries</span><b>${b.otherCountries.length? b.otherCountries.join(', '):'—'}</b></div>
+          <div class="vd-item"><span>Purpose of Travel</span><b>${b.purpose}</b></div>
+          <div class="vd-item"><span>Citizenship</span><b>${b.citizenship}</b></div>
+          <div class="vd-item"><span>Country of Residence</span><b>${b.residence}</b></div>
+          <div class="vd-item"><span>Trip Dates</span><b>${fmtDate(b.tripStart)} – ${fmtDate(b.tripEnd)}</b></div>
+          <div class="vd-item"><span>Travelers</span><b>${totalTravelers} (Adults: ${b.numAdults}, Children: ${b.numChildren}, Infants: ${b.numInfants})</b></div>
+        </div>
+      </div>
+      <div class="vd-section">
+        <h5>Payment Summary</h5>
+        <div class="amt-box">
+          <div class="amt-row"><span>Total</span><span class="amt-total">${fmt(b.total)}</span></div>
+          <div class="amt-row"><span>Amount Paid</span><span class="amt-paid">${fmt(b.paid)}</span></div>
+          <div class="amt-row" style="border-top:1px dashed var(--ink-300);padding-top:6px;"><span><b>Amount Due</b></span><span class="amt-due">${fmt(b.total-b.paid)}</span></div>
+        </div>
+      </div>
+      </div>
+    `;
+    return;
+  }
+
+  if(vdActiveMainTab==='travelers'){
+    const pills = b.travelers.map((t,i)=>`<button type="button" class="vd-pill ${i===vdActiveTravelerIdx?'active':''}" onclick="setVdTraveler(${i})">${i===0?'Primary — ':''}${t.firstName||('Traveler '+(i+1))}</button>`).join('');
+    const t = b.travelers[vdActiveTravelerIdx];
+    body.innerHTML = `<div class="vd-narrow"><div class="vd-pills">${pills}</div>
+      <div class="vd-section">
+        <h5>${vdActiveTravelerIdx===0?'Primary Traveler':'Traveler '+(vdActiveTravelerIdx+1)} — ${t.title} ${t.firstName} ${t.lastName}</h5>
+        <div class="vd-grid">
+          <div class="vd-item"><span>Date of Birth</span><b>${fmtDate(t.dob)}</b></div>
+          <div class="vd-item"><span>Place of Birth</span><b>${t.pob||'—'}</b></div>
+          <div class="vd-item"><span>Gender</span><b>${t.gender||'—'}</b></div>
+          <div class="vd-item"><span>Nationality</span><b>${t.nationality||'—'}</b></div>
+          <div class="vd-item"><span>Passport Number</span><b>${t.passportNumber||'—'}</b></div>
+          <div class="vd-item"><span>Passport Issue Date</span><b>${fmtDate(t.passportIssue)}</b></div>
+          <div class="vd-item"><span>Passport Expiry Date</span><b>${fmtDate(t.passportExpiry)}</b></div>
+          ${vdActiveTravelerIdx===0? `
+          <div class="vd-item"><span>Email</span><b>${t.email||'—'}</b></div>
+          <div class="vd-item"><span>Phone</span><b>${t.phone||'—'}</b></div>` : ''}
+        </div>
+      </div></div>`;
+    return;
+  }
+
+  if(vdActiveMainTab==='additional'){
+    renderAdditionalTab(b);
+    return;
+  }
+}
+
+/* ---- Additional Information (post-payment, dashboard only) ---- */
+function renderAdditionalTab(b){
+  const body = document.getElementById('vdBody');
+  if(!isPaid(b)){
+    body.innerHTML = `<div class="locked-box">
+      <div style="font-size:34px;">🔒</div>
+      <h4>Additional Information is locked</h4>
+      <p>Complete payment to unlock the ETIAS additional information questionnaire — address, family, employment, education, and background &amp; security details — for every traveler on this application.</p>
+      <button class="btn-pay" style="max-width:220px;margin:16px auto 0;" onclick="payNow('${b.id}'); setVdTab('additional');">💳 Pay Now</button>
+    </div>`;
+    return;
+  }
+  renderAiLayout(b);
+}
+
+function ageFromDob(dob){
+  if(!dob) return null;
+  const d = new Date(dob+'T00:00:00');
+  if(isNaN(d)) return null;
+  const now = new Date();
+  let age = now.getFullYear()-d.getFullYear();
+  const m = now.getMonth()-d.getMonth();
+  if(m<0 || (m===0 && now.getDate()<d.getDate())) age--;
+  return age;
+}
+function aiProgress(t){
+  const keys = ['address','parent','employment','education','background'];
+  const v = t._visited||{};
+  const c = keys.filter(k=>v[k]).length;
+  return Math.round(c/keys.length*100);
+}
+function markVisited(t,key){ t._visited = t._visited||{}; t._visited[key]=true; }
+
+function renderAiLayout(b){
+  const travelers = b.travelers;
+  const primary = travelers[0];
+  const t = travelers[vdAiTravelerIdx];
+
+  const sections = [
+    ['address','🏠','Address Details'],
+    ['parent','👪','Parent Details'],
+    ['employment','💼','Employment Information'],
+    ['education','🎓','Education'],
+    ['background','🛡','Background & Security']
+  ];
+
+  const travCardsHtml = travelers.map((tt,i)=>{
+    const pct = aiProgress(tt);
+    const initials = ((tt.firstName||'?')[0]+((tt.lastName||'')[0]||'')).toUpperCase();
+    const type = i < b.numAdults ? 'ADULT' : 'CHILD';
+    const age = ageFromDob(tt.dob);
+    const status = pct===0?'Not started': pct===100?'Completed':'In progress';
+    return `<div class="trav-card ${i===vdAiTravelerIdx?'active':''}" onclick="switchAiTraveler(${i})">
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+          <div class="trav-avatar">${initials}</div>
+          <span class="trav-badge">${type}${i===0?' · PRI':''}</span>
+        </div>
+        <div class="trav-name">${tt.firstName||'—'} ${tt.lastName||''}</div>
+        <div class="trav-age">${age!==null?age+' yrs':''}</div>
+      </div>
+      <div>
+        <div class="trav-status">${status}</div>
+        <div class="bar" style="margin-top:6px;"><i style="width:${pct}%;"></i></div>
+      </div>
+    </div>`;
+  }).join('');
+
+  const navHtml = sections.map(([key,ic,label])=>{
+    const done = t._visited && t._visited[key];
+    return `<button type="button" class="ai-navbtn ${vdAiSection===key?'active':''}" onclick="switchAiSection('${key}')"><span>${ic} ${label}</span>${done?'<span class="chk">✓</span>':''}</button>`;
+  }).join('');
+
+  const content = renderAiSectionForm(t, primary, vdAiTravelerIdx, b);
+
+  const pct = aiProgress(t);
+  const doneCount = sections.filter(([k])=> t._visited && t._visited[k]).length;
+
+  const progressHtml = `
+    <div class="side-mini">
+      <div style="font-size:11px;font-weight:800;color:var(--ink-500);text-transform:uppercase;letter-spacing:.4px;">${t.firstName||'Traveler'}'s Progress</div>
+      <div style="font-size:28px;font-weight:800;color:var(--navy-900);margin:8px 0 2px;">${pct}%</div>
+      <div style="font-size:11.5px;color:var(--ink-500);margin-bottom:10px;">${doneCount} of ${sections.length} sections completed</div>
+      <ul class="checklist">
+        ${sections.map(([key,ic,label])=>`<li>${(t._visited&&t._visited[key])?'✅':'⬜'} ${label}</li>`).join('')}
+      </ul>
+    </div>
+    <div class="side-mini saved-card">
+      <div style="font-size:11px;font-weight:800;color:var(--green-600);text-transform:uppercase;letter-spacing:.4px;margin-bottom:10px;">Identity &amp; Passport · Saved</div>
+      <div class="mini-kv"><span>Name</span><b>${t.title||''} ${t.firstName||''} ${t.lastName||''}</b></div>
+      <div class="mini-kv"><span>Date of Birth</span><b>${fmtDate(t.dob)}</b></div>
+      <div class="mini-kv"><span>Gender</span><b>${t.gender||'—'}</b></div>
+      <div class="mini-kv" style="border-bottom:none;"><span>Nationality</span><b>${t.nationality||'—'}</b></div>
+    </div>
+  `;
+
+  document.getElementById('vdBody').innerHTML = `
+    <div class="trav-row">${travCardsHtml}</div>
+    <div class="ai-grid">
+      <div class="ai-nav">${navHtml}</div>
+      <div class="ai-content">${content}</div>
+      <div class="ai-side">${progressHtml}</div>
+    </div>
+  `;
+}
+
+function renderAiSectionForm(t, primary, idx, b){
+  const isPrimary = idx===0;
+  const isChild = idx >= b.numAdults;
+  const firstChildIdx = b.numAdults;
+  const isFirstChild = idx === firstChildIdx;
+  const refChild = b.travelers[firstChildIdx];
+
+  if(vdAiSection==='address'){
+    const addr = t.address||{};
+    let html = `<div class="qlabel" style="margin-bottom:14px;">Residential Address</div>`;
+    if(!isPrimary){
+      const same = t.addressSame;
+      html += `<div class="qlabel" style="font-weight:600;margin-bottom:8px;">Is your residential address the same as ${primary.firstName||'the primary traveler'}'s? *</div>
+        <div class="yn-toggle" style="margin-bottom:16px;">
+          <label class="yn-opt ${same===true?'checked':''}"><input type="radio" name="ai_addr_same" value="Yes" ${same===true?'checked':''} onchange="setAiSame('address', true)"> Yes</label>
+          <label class="yn-opt ${same===false?'checked':''}"><input type="radio" name="ai_addr_same" value="No" ${same===false?'checked':''} onchange="setAiSame('address', false)"> No</label>
+        </div>`;
+      if(same===true){ html += `<div class="vd-same-tag">✓ Using ${primary.firstName||'primary traveler'}'s address</div>`; return html; }
+      if(same===undefined || same===null){ return html; }
+    }
+    html += `
+      <div class="frow">
+        <div class="fgroup"><label>Country of Residence *</label><select id="ai_country">${countryOptions(addr.country)}</select></div>
+        <div class="fgroup"><label>Street Address *</label><input id="ai_street" value="${addr.street||''}" placeholder="Enter your street address"></div>
+        <div class="fgroup"><label>Apartment / Unit (Optional)</label><input id="ai_apt" value="${addr.apt||''}" placeholder="Optional"></div>
+        <div class="fgroup"><label>City / Town *</label><input id="ai_city" value="${addr.city||''}" placeholder="Enter city"></div>
+        <div class="fgroup"><label>State / Province *</label><input id="ai_state" value="${addr.state||''}" placeholder="Enter state"></div>
+        <div class="fgroup"><label>Postal Code *</label><input id="ai_postal" value="${addr.postal||''}" placeholder="Enter postal code"></div>
+      </div>`;
+    return html;
+  }
+
+  if(vdAiSection==='parent'){
+    let html = `<div class="qlabel" style="margin-bottom:6px;">Family Information</div><p style="font-size:12.4px;color:var(--ink-500);margin:0 0 14px;">Please provide your parents' first names — required as part of ETIAS personal information.</p>`;
+
+    // Only children get a "same as" shortcut, and only against another child on this
+    // booking — adults are very often unrelated travelers, so we never ask an adult
+    // whether their parents match anyone else's; they always enter their own.
+    if(isChild && !isFirstChild){
+      const same = t.parentSame;
+      html += `<div class="qlabel" style="font-weight:600;margin-bottom:8px;">Are your parent details the same as ${refChild.firstName||'the other child'}'s? *</div>
+        <div class="yn-toggle" style="margin-bottom:16px;">
+          <label class="yn-opt ${same===true?'checked':''}"><input type="radio" name="ai_parent_same" value="Yes" ${same===true?'checked':''} onchange="setAiSame('parent', true)"> Yes</label>
+          <label class="yn-opt ${same===false?'checked':''}"><input type="radio" name="ai_parent_same" value="No" ${same===false?'checked':''} onchange="setAiSame('parent', false)"> No</label>
+        </div>`;
+      if(same===true){ html += `<div class="vd-same-tag">✓ Using ${refChild.firstName||'the other child'}'s parent details</div>`; return html; }
+      if(same===undefined || same===null){ return html; }
+    }
+
+    html += `<div class="frow" style="margin-bottom:0;">
+      <div class="fgroup"><label>Father's First Name *</label><input id="ai_father" value="${t.father||''}" placeholder="Enter first name"></div>
+      <div class="fgroup"><label>Mother's First Name *</label><input id="ai_mother" value="${t.mother||''}" placeholder="Enter first name"></div>
+    </div>`;
+    return html;
+  }
+
+  if(vdAiSection==='employment'){
+    const occ = t.occupation || '';
+    const showJob = (occ==='Employed' || occ==='Self-employed');
+    return `<div class="qlabel" style="margin-bottom:14px;">Employment Information</div>
+      <div class="frow">
+        <div class="fgroup"><label>Current Occupation *</label>
+          <select id="ai_occupation" onchange="toggleCond('ai_job_cond', ['Employed','Self-employed'].includes(this.value)?'Yes':'No')">
+            <option value="" ${!occ?'selected':''} disabled>Select occupation</option>
+            ${['Employed','Self-employed','Student','Retired','Unemployed','Other'].map(o=>`<option ${o===occ?'selected':''}>${o}</option>`).join('')}
+          </select>
+        </div>
+      </div>
+      <div class="cond-block ${showJob?'show':''}" id="ai_job_cond">
+        <div class="frow" style="margin-bottom:0;">
+          <div class="fgroup"><label>Job Title (Optional)</label><input id="ai_jobtitle" value="${t.jobTitle||''}" placeholder="Enter job title"></div>
+          <div class="fgroup"><label>Employer Name (Optional)</label><input id="ai_employer" value="${t.employer||''}" placeholder="Enter company name"></div>
+        </div>
+      </div>`;
+  }
+
+  if(vdAiSection==='education'){
+    return `<div class="qlabel" style="margin-bottom:14px;">Education</div>
+      <div class="frow" style="margin-bottom:0;">
+        <div class="fgroup"><label>Education Level (Optional)</label>
+          <select id="ai_education">
+            <option value="" ${!t.education?'selected':''}>Prefer not to say</option>
+            ${['Primary education','Secondary education',"Bachelor's degree","Master's degree",'Doctorate','Other'].map(o=>`<option ${o===t.education?'selected':''}>${o}</option>`).join('')}
+          </select>
+        </div>
+      </div>`;
+  }
+
+  if(vdAiSection==='background'){
+    return `<div class="qlabel" style="margin-bottom:6px;">Background &amp; Security Information</div>
+      <p style="font-size:12.2px;color:var(--ink-500);margin:0 0 16px;">Please answer truthfully — required for ETIAS eligibility assessment.</p>
+      ${ynQuestion('ai','bg1','Have you ever been convicted of a criminal offence in the last 10 years?', t.bg1, `
+        <div class="frow" style="margin-bottom:0;">
+          <div class="fgroup"><label>Type of offence</label><input id="ai_bg1_type" value="${t.bg1Type||''}"></div>
+          <div class="fgroup"><label>Country where offence occurred</label><select id="ai_bg1_country">${countryOptions(t.bg1Country)}</select></div>
+          <div class="fgroup"><label>Date of conviction</label><input type="date" id="ai_bg1_date" value="${t.bg1Date||''}"></div>
+        </div>`)}
+      ${ynQuestion('ai','bg2','Have you ever been present in an area affected by war or conflict where you were involved in serious criminal activities?', t.bg2, `
+        <div class="frow" style="margin-bottom:0;">
+          <div class="fgroup"><label>Country</label><select id="ai_bg2_country">${countryOptions(t.bg2Country)}</select></div>
+          <div class="fgroup"><label>From</label><input type="date" id="ai_bg2_from" value="${t.bg2From||''}"></div>
+          <div class="fgroup"><label>To</label><input type="date" id="ai_bg2_to" value="${t.bg2To||''}"></div>
+          <div class="fgroup full"><label>Explanation</label><input id="ai_bg2_explain" value="${t.bg2Explain||''}"></div>
+        </div>`)}
+      ${ynQuestion('ai','bg3','Have you ever been subject to a decision requiring you to leave a country or received a deportation order?', t.bg3, `
+        <div class="frow" style="margin-bottom:0;">
+          <div class="fgroup"><label>Country</label><select id="ai_bg3_country">${countryOptions(t.bg3Country)}</select></div>
+          <div class="fgroup"><label>Date</label><input type="date" id="ai_bg3_date" value="${t.bg3Date||''}"></div>
+          <div class="fgroup full"><label>Reason</label><input id="ai_bg3_reason" value="${t.bg3Reason||''}"></div>
+        </div>`)}
+      ${ynQuestion('ai','bg4','Have you ever been involved in activities related to terrorism, espionage, sabotage, or violent extremist groups?', t.bg4, `
+        <div class="frow" style="margin-bottom:0;">
+          <div class="fgroup full"><label>Please provide details</label><input id="ai_bg4_details" value="${t.bg4Details||''}"></div>
+        </div>`)}`;
+  }
+  return '';
+}
+
+function collectAiSection(b, idx, key){
+  if(!b) return;
+  const t = b.travelers[idx];
+  if(!t) return;
+  const isPrimary = idx===0;
+
+  if(key==='address'){
+    if(isPrimary || t.addressSame===false){
+      if(document.getElementById('ai_country')){
+        t.address = { country: val('ai_country'), street: val('ai_street'), apt: val('ai_apt'), city: val('ai_city'), state: val('ai_state'), postal: val('ai_postal') };
+        markVisited(t,'address');
+      }
+    } else if(t.addressSame===true){
+      markVisited(t,'address');
+    }
+  }
+  if(key==='parent'){
+    const isChild = idx >= b.numAdults;
+    const isFirstChild = idx === b.numAdults;
+    const entersOwnDetails = isPrimary || !isChild || isFirstChild || t.parentSame===false;
+    if(entersOwnDetails){
+      if(document.getElementById('ai_father')){
+        t.father = val('ai_father'); t.mother = val('ai_mother');
+        markVisited(t,'parent');
+      }
+    } else if(t.parentSame===true){
+      markVisited(t,'parent');
+    }
+  }
+  if(key==='employment'){
+    if(document.getElementById('ai_occupation')){
+      t.occupation = val('ai_occupation');
+      t.jobTitle = val('ai_jobtitle');
+      t.employer = val('ai_employer');
+      if(t.occupation) markVisited(t,'employment');
+    }
+  }
+  if(key==='education'){
+    if(document.getElementById('ai_education')){
+      t.education = val('ai_education');
+      markVisited(t,'education');
+    }
+  }
+  if(key==='background'){
+    if(document.querySelector('input[name="ai_bg1"]')){
+      t.bg1 = radioVal('ai_bg1') || t.bg1 || 'No';
+      t.bg1Type = val('ai_bg1_type'); t.bg1Country = val('ai_bg1_country'); t.bg1Date = val('ai_bg1_date');
+      t.bg2 = radioVal('ai_bg2') || t.bg2 || 'No';
+      t.bg2Country = val('ai_bg2_country'); t.bg2From = val('ai_bg2_from'); t.bg2To = val('ai_bg2_to'); t.bg2Explain = val('ai_bg2_explain');
+      t.bg3 = radioVal('ai_bg3') || t.bg3 || 'No';
+      t.bg3Country = val('ai_bg3_country'); t.bg3Date = val('ai_bg3_date'); t.bg3Reason = val('ai_bg3_reason');
+      t.bg4 = radioVal('ai_bg4') || t.bg4 || 'No';
+      t.bg4Details = val('ai_bg4_details');
+      markVisited(t,'background');
+    }
+  }
+}
+function switchAiSection(key){
+  collectAiSection(vdActiveBooking, vdAiTravelerIdx, vdAiSection);
+  vdAiSection = key;
+  renderAiLayout(vdActiveBooking);
+}
+function switchAiTraveler(idx){
+  collectAiSection(vdActiveBooking, vdAiTravelerIdx, vdAiSection);
+  vdAiTravelerIdx = idx;
+  renderAiLayout(vdActiveBooking);
+}
+function setAiSame(section, value){
+  const b = vdActiveBooking;
+  const t = b.travelers[vdAiTravelerIdx];
+  if(section==='address'){ t.addressSame = value; if(value===true) markVisited(t,'address'); }
+  if(section==='parent'){ t.parentSame = value; if(value===true) markVisited(t,'parent'); }
+  renderAiLayout(b);
+}
+
+
+let wizData = { numAdults:1, numChildren:0, numInfants:0, mainDestination:'', otherCountries:[], purpose:'Tourism',
+  citizenship:'', residence:'', residenceState:'', tripStart:'', tripEnd:'', travelers:[] };
+
+const ETIAS_COUNTRIES = ['Austria','Belgium','Bulgaria','Croatia','Cyprus','Czechia','Denmark','Estonia','Finland','France','Germany','Greece','Hungary','Iceland','Italy','Latvia','Liechtenstein','Lithuania','Luxembourg','Malta','Netherlands','Norway','Poland','Portugal','Romania','Slovakia','Slovenia','Spain','Sweden','Switzerland'];
+
+function openWizard(){
+  wizStep = 1;
+  wizData = { numAdults:1, numChildren:0, numInfants:0, mainDestination:'', otherCountries:[], purpose:'Tourism',
+    citizenship:'', residence:'', residenceState:'', tripStart:'', tripEnd:'', travelers:[] };
+  document.getElementById('wizModal').classList.add('open');
+  renderWiz();
+}
+function closeWizard(){ document.getElementById('wizModal').classList.remove('open'); }
+
+function countryOptions(selected){
+  return ETIAS_COUNTRIES.map(c=>`<option value="${c}" ${c===selected?'selected':''}>${c}</option>`).join('');
+}
+function val(id){ const el=document.getElementById(id); return el? el.value : ''; }
+function radioVal(name){ const el=document.querySelector(`input[name="${name}"]:checked`); return el? el.value : null; }
+
+function ensureTravelers(){
+  const totalTravelers = wizData.numAdults + wizData.numChildren;
+  if(wizData.travelers.length !== totalTravelers){
+    const old = wizData.travelers;
+    wizData.travelers = [];
+    for(let i=0;i<totalTravelers;i++){ wizData.travelers.push(old[i] || {}); }
+  }
+}
+
+function renderWiz(){
+  for(let s=1;s<=3;s++) document.getElementById('ws'+s).classList.toggle('done', wizStep>=s);
+  document.getElementById('wizPrev').style.visibility = wizStep===1?'hidden':'visible';
+  document.getElementById('wizNext').textContent = wizStep===3 ? 'Submit Request' : 'Continue';
+
+  if(wizStep===1){ document.getElementById('wizTitle').textContent = 'Travel Details'; renderStep1Body(); }
+  if(wizStep===2){ document.getElementById('wizTitle').textContent = 'Passport & Contact Details'; ensureTravelers(); renderStep2Body(); }
+  if(wizStep===3){ renderStep4Review(); }
+}
+
+/* ---- Step 1: Travel Details ---- */
+function renderStep1Body(){
+  const body = document.getElementById('wizBody');
+  body.innerHTML = `
+    <div class="stepper-field">
+      <div class="lab"><b>Adults</b><span>18 years and above</span></div>
+      <div class="stepper-ctl"><button onclick="stepVal('numAdults',-1)">−</button><span class="val" id="v_numAdults">${wizData.numAdults}</span><button onclick="stepVal('numAdults',1)">+</button></div>
+    </div>
+    <div class="stepper-field">
+      <div class="lab"><b>Children</b><span>2–17 years</span></div>
+      <div class="stepper-ctl"><button onclick="stepVal('numChildren',-1)">−</button><span class="val" id="v_numChildren">${wizData.numChildren}</span><button onclick="stepVal('numChildren',1)">+</button></div>
+    </div>
+    <div class="stepper-field">
+      <div class="lab"><b>Infants</b><span>Under 2 years</span></div>
+      <div class="stepper-ctl"><button onclick="stepVal('numInfants',-1)">−</button><span class="val" id="v_numInfants">${wizData.numInfants}</span><button onclick="stepVal('numInfants',1)">+</button></div>
+    </div>
+
+    <div class="section-lbl">Trip Details</div>
+    <div class="frow">
+      <div class="fgroup"><label>Citizenship / Passport *</label><select id="f_citizenship">${countryOptions(wizData.citizenship)}</select></div>
+      <div class="fgroup"><label>Country of Residence *</label><input id="f_residence" placeholder="e.g. United States" value="${wizData.residence}"></div>
+      <div class="fgroup"><label>Main Destination (ETIAS country) *</label><select id="f_dest">${countryOptions(wizData.mainDestination)}</select></div>
+      <div class="fgroup"><label>Purpose of Travel *</label>
+        <select id="f_purpose">
+          ${['Tourism','Business','Transit','Family Visit','Medical'].map(p=>`<option ${p===wizData.purpose?'selected':''}>${p}</option>`).join('')}
+        </select>
+      </div>
+      <div class="fgroup"><label>Residence State / Region</label><input id="f_state" placeholder="e.g. Alabama" value="${wizData.residenceState}"></div>
+      <div class="fgroup"><label>Additional Countries (optional)</label><input id="f_other" placeholder="e.g. Belgium, Austria" value="${wizData.otherCountries.join(', ')}"></div>
+      <div class="fgroup"><label>Trip Start Date *</label><input type="date" id="f_start" value="${wizData.tripStart}"></div>
+      <div class="fgroup"><label>Trip End Date *</label><input type="date" id="f_end" value="${wizData.tripEnd}"></div>
+    </div>
+    <div class="req-note">ETIAS covers travel to 30 European countries (the Schengen Area plus Cyprus). Select the country you will enter first as your main destination.</div>
+  `;
+}
+function stepVal(key, delta){
+  let v = wizData[key] + delta;
+  const min = key==='numAdults' ? 1 : 0;
+  if(v<min) v=min;
+  if(v>9) v=9;
+  wizData[key]=v;
+  document.getElementById('v_'+key).textContent = v;
+}
+function collectStep1(){
+  wizData.citizenship = val('f_citizenship');
+  wizData.residence = val('f_residence');
+  wizData.mainDestination = val('f_dest');
+  wizData.purpose = val('f_purpose');
+  wizData.residenceState = val('f_state');
+  wizData.otherCountries = val('f_other').split(',').map(s=>s.trim()).filter(Boolean);
+  wizData.tripStart = val('f_start');
+  wizData.tripEnd = val('f_end');
+}
+
+/* ---- Step 2: Passport, Personal & (primary) Contact Details ---- */
+function renderStep2Body(){
+  const body = document.getElementById('wizBody');
+  body.innerHTML = `<p style="font-size:13px;color:var(--ink-500);margin-top:-6px;">Enter each traveler's details exactly as they appear on their passport. Only the primary traveler needs to provide contact details — the rest of the group's information is completed after payment from your dashboard.</p>` +
+    wizData.travelers.map((t,i)=>`
+    <div class="traveler-card">
+      <div class="traveler-head"><span class="pill">${i===0?'PRIMARY':'TRAVELER '+(i+1)}</span><b>Identity &amp; Passport</b></div>
+      <div class="frow">
+        <div class="fgroup"><label>Title *</label>
+          <select id="t${i}_title">${['Mr','Mrs','Ms','Miss'].map(x=>`<option ${x===t.title?'selected':''}>${x}</option>`).join('')}</select>
+        </div>
+        <div class="fgroup"><label>First Name *</label><input id="t${i}_first" value="${t.firstName||''}" placeholder="Enter first name"></div>
+        <div class="fgroup"><label>Last Name *</label><input id="t${i}_last" value="${t.lastName||''}" placeholder="Enter last name"></div>
+        <div class="fgroup"><label>Date of Birth *</label><input type="date" id="t${i}_dob" value="${t.dob||''}"></div>
+        <div class="fgroup"><label>Place of Birth *</label><input id="t${i}_pob" value="${t.pob||''}" placeholder="City, Country"></div>
+        <div class="fgroup"><label>Gender *</label><select id="t${i}_gender">${['Male','Female','Other'].map(x=>`<option ${x===t.gender?'selected':''}>${x}</option>`).join('')}</select></div>
+        <div class="fgroup"><label>Nationality *</label><select id="t${i}_nat">${countryOptions(t.nationality)}</select></div>
+        <div class="fgroup"><label>Passport Number *</label><input id="t${i}_pnum" value="${t.passportNumber||''}" placeholder="AX234567"></div>
+        <div class="fgroup"><label>Passport Issue Date *</label><input type="date" id="t${i}_pissue" value="${t.passportIssue||''}"></div>
+        <div class="fgroup"><label>Passport Expiry Date *</label><input type="date" id="t${i}_pexp" value="${t.passportExpiry||''}"></div>
+      </div>
+      ${i===0? `
+      <div class="section-lbl" style="margin-top:6px;">Contact Details</div>
+      <div class="frow" style="margin-bottom:0;">
+        <div class="fgroup"><label>Email *</label><input type="email" id="c0_email" value="${t.email||''}" placeholder="you@example.com"></div>
+        <div class="fgroup"><label>Phone *</label><input id="c0_phone" value="${t.phone||''}" placeholder="+1 555 000 0000"></div>
+      </div>` : ''}
+    </div>`).join('') +
+    `<div class="req-note"><b>Document requirements:</b> Passports must be valid for at least 3 months beyond the planned departure from the Schengen Area and issued within the last 10 years.</div>`;
+}
+function collectStep2(){
+  wizData.travelers.forEach((t,i)=>{
+    t.title = val(`t${i}_title`);
+    t.firstName = val(`t${i}_first`);
+    t.lastName = val(`t${i}_last`);
+    t.dob = val(`t${i}_dob`);
+    t.pob = val(`t${i}_pob`);
+    t.gender = val(`t${i}_gender`);
+    t.nationality = val(`t${i}_nat`);
+    t.passportNumber = val(`t${i}_pnum`);
+    t.passportIssue = val(`t${i}_pissue`);
+    t.passportExpiry = val(`t${i}_pexp`);
+    if(i===0){ t.email = val('c0_email'); t.phone = val('c0_phone'); }
+  });
+}
+
+/* ---- Shared Y/N question helper (used by post-payment Additional Information editor) ---- */
+function ynQuestion(prefix, key, question, currentVal, condHtml){
+  const name = `${prefix}_${key}`;
+  const condId = `${name}_cond`;
+  const yesChecked = currentVal==='Yes';
+  return `
+    <div style="margin-bottom:18px;">
+      <div class="qlabel">${question} *</div>
+      <div class="yn-toggle">
+        <label class="yn-opt ${yesChecked?'checked':''}"><input type="radio" name="${name}" value="Yes" ${yesChecked?'checked':''} onchange="ynChange('${name}','${condId}')"> Yes</label>
+        <label class="yn-opt ${!yesChecked?'checked':''}"><input type="radio" name="${name}" value="No" ${!yesChecked?'checked':''} onchange="ynChange('${name}','${condId}')"> No</label>
+      </div>
+      <div class="cond-block ${yesChecked?'show':''}" id="${condId}">${condHtml}</div>
+    </div>`;
+}
+function ynChange(name, condId){
+  const checked = document.querySelector(`input[name="${name}"]:checked`);
+  document.querySelectorAll(`input[name="${name}"]`).forEach(r=> r.closest('.yn-opt').classList.toggle('checked', r.checked));
+  if(condId){ document.getElementById(condId).classList.toggle('show', !!(checked && checked.value==='Yes')); }
+}
+function toggleCond(condId, yn){
+  const el = document.getElementById(condId);
+  if(el) el.classList.toggle('show', yn==='Yes');
+}
+
+/* ---- Step 3: Review & Payment ---- */
+function renderStep4Review(){
+  document.getElementById('wizTitle').textContent = 'Review & Payment';
+  const totalTravelers = wizData.numAdults+wizData.numChildren+wizData.numInfants;
+  const fee = (wizData.numAdults+wizData.numChildren)*10;
+  const primary = wizData.travelers[0]||{};
+  document.getElementById('wizBody').innerHTML = `
+    <p style="font-size:13px;color:var(--ink-500);margin-top:-6px;">Please review your information before proceeding to payment.</p>
+    <ul class="checklist">
+      <li>✅ <b>Travel Details</b> — ${wizData.mainDestination||'—'}, ${fmtDate(wizData.tripStart)} – ${fmtDate(wizData.tripEnd)}</li>
+      <li>✅ <b>Passport Details</b> — ${totalTravelers} traveler(s)</li>
+      <li>✅ <b>Contact Information</b> — ${primary.email||'—'}</li>
+    </ul>
+    <div class="amt-box">
+      <div class="amt-row"><span>Guidance fee ($10 × ${wizData.numAdults+wizData.numChildren} paying travelers)</span><span class="amt-total">${fmt(fee)}</span></div>
+      <div class="amt-row"><span>Amount Paid</span><span class="amt-paid">$0.00</span></div>
+      <div class="amt-row" style="border-top:1px dashed var(--ink-300);padding-top:6px;"><span><b>Amount Due</b></span><span class="amt-due">${fmt(fee)}</span></div>
+    </div>
+    <div class="req-note" style="margin-top:14px;">Once payment is confirmed, you'll unlock the Additional Information questionnaire — address, family, employment, education and background &amp; security — for every traveler from your dashboard.</div>
+    <div class="declare-row">
+      <input type="checkbox" id="declareConfirm">
+      <label for="declareConfirm">I confirm that all information provided is true and accurate.</label>
+    </div>
+  `;
+}
+
+function wizNext(){
+  if(wizStep===1){ collectStep1(); wizStep=2; renderWiz(); return; }
+  if(wizStep===2){ collectStep2(); wizStep=3; renderWiz(); return; }
+  if(wizStep===3){ submitRequest(); return; }
+}
+function wizPrev(){
+  if(wizStep===2) collectStep2();
+  wizStep = Math.max(1, wizStep-1);
+  renderWiz();
+}
+
+function submitRequest(){
+  const chk = document.getElementById('declareConfirm');
+  if(chk && !chk.checked){ alert('Please confirm the declaration before continuing to payment.'); return; }
+
+  // Seed empty Additional Information scaffold — completed later, post-payment, from the dashboard.
+  wizData.travelers.forEach((t,i)=>{
+    t.address = t.address || {};
+    t.addressSame = i===0 ? undefined : t.addressSame;
+    t.parentSame = i===0 ? undefined : t.parentSame;
+    t.father = t.father || '';
+    t.mother = t.mother || '';
+    t.occupation = t.occupation || '';
+    t.jobTitle = t.jobTitle || '';
+    t.employer = t.employer || '';
+    t.education = t.education || '';
+    t.bg1 = t.bg1 || 'No'; t.bg2 = t.bg2 || 'No'; t.bg3 = t.bg3 || 'No'; t.bg4 = t.bg4 || 'No';
+    t._visited = t._visited || {};
+  });
+
+  const fee = (wizData.numAdults+wizData.numChildren) * 10;
+  const now = new Date();
+  const ref = 'ETI-REQ-'+now.getFullYear().toString().slice(2)+String(now.getMonth()+1).padStart(2,'0')+String(now.getDate()).padStart(2,'0')+'-'+Math.floor(1000+Math.random()*9000);
+  bookings.unshift({
+    id:'b'+Date.now(),
+    ref: ref,
+    numAdults: wizData.numAdults, numChildren: wizData.numChildren, numInfants: wizData.numInfants,
+    mainDestination: wizData.mainDestination || '—',
+    otherCountries: wizData.otherCountries,
+    purpose: wizData.purpose,
+    tripStart: wizData.tripStart, tripEnd: wizData.tripEnd,
+    citizenship: wizData.citizenship, residence: wizData.residence,
+    bookedOn: now.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}),
+    travelers: wizData.travelers,
+    total: fee, paid: 0
+  });
+  closeWizard();
+  document.querySelectorAll('.appnav-tab').forEach(x=>x.classList.remove('active'));
+  document.querySelector('.appnav-tab[data-view="dash"]').classList.add('active');
+  document.getElementById('view-site').classList.remove('active');
+  document.getElementById('view-dash').classList.add('active');
+  renderCards();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* init */
+calcDays();
+renderCards();
+</script>
+</body>
+</html>
